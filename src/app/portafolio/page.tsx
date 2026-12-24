@@ -8,11 +8,11 @@ import { Marquee } from "@/components/core/Marquee";
 
 export const metadata: Metadata = {
   title: "Portafolio de compañías",
-  description: "GMVP Credifinanzas, GMVP Construcciones e Inmobiliaria y GMVP Muebles: las compañías del grupo.",
+  description: "GMVP Credifinanzas, GMVP Construcciones e Inmobiliaria, Coexval y GMVP Air: las compañías del grupo.",
   alternates: { canonical: "/portafolio" },
 };
 
-const sectors = ["Sector financiero", "Construcción", "Inmobiliario", "Madera", "Hogar", "Oficina", "Crédito rotativo"];
+const sectors = ["Sector financiero", "Construcción", "Inmobiliario", "Comercio exterior", "Exportaciones", "Transporte aéreo", "Carga y chárter"];
 
 export default function PortfolioPage() {
   return (

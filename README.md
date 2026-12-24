@@ -13,11 +13,10 @@ Concepto visual: **Private Equity Luxury** — negro ónix, oro viejo, serif edi
 - **Lema “Sueña · Crea · Avanza · Es posible” en scroll horizontal fijado**
 - Tarjetas de compañías con tilt 3D y spotlight
 - **Simulador de ruta del inversionista** (10–100 acciones, contado/cuotas, título, dividendos cada 4 meses, ventana de recompra)
-- Línea de tiempo del fundador que se dibuja con el scroll
 - FAQ con buscador sin tildes + JSON-LD FAQPage
-- Transiciones de página, cursor magnético, footer con wordmark en parallax
+- Transiciones de página, footer con wordmark en parallax
 
-**Páginas:** `/` · `/grupo` · `/portafolio` · `/fundador` · `/invertir` · `/contacto` · `/privacidad`
+**Páginas:** `/` · `/grupo` · `/portafolio` · `/invertir` · `/contacto` · `/privacidad`
 
 ## Stack
 
@@ -43,7 +42,7 @@ src/
   app/                  rutas (App Router), metadata, sitemap, robots, OG image, api/
   components/
     core/               animación y UI reutilizable (SmoothScroll, SplitHeading, ScrubText,
-                        Reveal, Counter, Magnetic, TiltCard, Marquee, Cursor, Accordion,
+                        Reveal, Counter, Magnetic, TiltCard, Marquee, Accordion,
                         ContactForm, WhatsAppButton…)
     layout/             Header, Footer, Logo, Preloader
     sections/           secciones de cada página
@@ -72,8 +71,7 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 
 ## Accesibilidad y rendimiento
 
-- Respeta `prefers-reduced-motion` (desactiva smooth scroll, cursor, preloader y animaciones pesadas).
-- Cursor personalizado solo en dispositivos con mouse.
+- Respeta `prefers-reduced-motion` (desactiva smooth scroll, preloader y animaciones pesadas).
 - Enlace “Saltar al contenido”, foco visible, roles ARIA en tabs/acordeones.
 - SEO: metadata por página, Open Graph generado, JSON-LD, `sitemap.xml` y `robots.txt`.
 
@@ -82,7 +80,6 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 - [ ] Logo oficial en SVG/PNG → reemplazar `src/components/layout/Logo.tsx` y `src/app/icon.svg`
 - [ ] Confirmar correo principal (hoy: gerencia@) y si el +57 313 694 0102 tiene WhatsApp
 - [ ] “Grupo Empresarial Kapital One S.A.S.” aparecía en las FAQ originales: se generalizó a “el grupo”; confirmar
-- [ ] Año en EE. UU. del fundador (el sitio viejo decía 2001 y 2003; se usó 2003)
 - [ ] Valor por acción y planes de cuotas reales → `src/content/invest.ts` (`sharePrice`, `installmentOptions`)
-- [ ] Foto del fundador / equipo / oficina (opcional, mejoraría mucho la página Fundador)
+- [ ] Fotos reales de Coexval (puerto, bodega, carga) y de GMVP Air; hoy se usan imágenes 3D
 - [ ] Revisión legal del texto de privacidad y del disclaimer

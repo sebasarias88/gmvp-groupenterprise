@@ -10,7 +10,6 @@ const Stats = dynamic(() => import("@/components/sections/home/HomeSections").th
 const QuoteBand = dynamic(() => import("@/components/sections/home/HomeSections").then((m) => m.QuoteBand));
 const JourneyPreview = dynamic(() => import("@/components/sections/home/HomeSections").then((m) => m.JourneyPreview));
 const ValuesMarquee = dynamic(() => import("@/components/sections/home/HomeSections").then((m) => m.ValuesMarquee));
-const FounderTeaser = dynamic(() => import("@/components/sections/home/HomeSections").then((m) => m.FounderTeaser));
 const FaqPreview = dynamic(() => import("@/components/sections/home/HomeSections").then((m) => m.FaqPreview));
 
 export default function HomePage() {
@@ -24,7 +23,6 @@ export default function HomePage() {
       <QuoteBand />
       <JourneyPreview />
       <ValuesMarquee />
-      <FounderTeaser />
       <FaqPreview />
     </>
   );

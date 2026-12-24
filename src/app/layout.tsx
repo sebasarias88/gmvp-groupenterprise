@@ -3,7 +3,6 @@ import "./globals.css";
 import { fontVariables } from "./fonts";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/core/SmoothScroll";
-import { Cursor } from "@/components/core/Cursor";
 import { ScrollProgress } from "@/components/core/ScrollProgress";
 import { WhatsAppButton } from "@/components/core/WhatsAppButton";
 import { Header } from "@/components/layout/Header";
@@ -57,7 +56,6 @@ const jsonLd = {
     addressLocality: site.address.city,
     addressCountry: "CO",
   },
-  founder: { "@type": "Person", name: "Gerberth Martín Vega Prada" },
   subOrganization: [{ "@type": "Organization", name: "GMVP Credifinanzas S.A.S.", url: "https://gmvpcredifinanzas.com" }],
 };
 
@@ -81,7 +79,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <Preloader />
         <ScrollProgress />
-        <Cursor />
         <Header />
         <main id="main">{children}</main>
         <Footer />

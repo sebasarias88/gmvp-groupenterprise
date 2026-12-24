@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Quote } from "lucide-react";
-import { stats, investor, founder, faqs, about } from "@/content/site";
+import { stats, investor, faqs, about } from "@/content/site";
 import { handshakeDark, skylineBw } from "@/assets/images";
 import { Counter } from "@/components/core/Counter";
 import { Reveal, RevealGroup, RevealItem } from "@/components/core/Reveal";
@@ -23,7 +23,7 @@ export function PortfolioPreview() {
         <div>
           <SectionLabel>Portafolio de compañías</SectionLabel>
           <SplitHeading
-            lines={["Un grupo,", { text: "tres sectores.", className: "italic text-gold" }]}
+            lines={["Un grupo,", { text: "cuatro sectores.", className: "italic text-gold" }]}
             className="font-serif text-5xl leading-[0.95] text-champagne md:text-7xl"
           />
         </div>
@@ -136,40 +136,6 @@ export function JourneyPreview() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-export function FounderTeaser() {
-  return (
-    <section className="relative overflow-hidden border-y border-line bg-coal">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 py-28 md:px-10 md:py-36 lg:grid-cols-[1fr_1.1fr]">
-        <ParallaxImage src={skylineBw} alt="Ejecutivos observando la ciudad desde un rascacielos" className="frame-corners aspect-[4/5] rounded-[28px] lg:aspect-[5/6]" sizes="(min-width:1024px) 45vw, 100vw" imageClassName="grayscale brightness-75" />
-        <div>
-          <SectionLabel>El fundador</SectionLabel>
-          <Reveal>
-            <blockquote className="font-serif text-4xl leading-[1.05] text-champagne md:text-6xl">“{founder.quote}”</blockquote>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-sand">{founder.intro}</p>
-          </Reveal>
-          <RevealGroup className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-            {founder.timeline.slice(1, 7).map((t) => (
-              <RevealItem key={t.year} className="bg-onyx p-5 transition-colors hover:bg-ash">
-                <span className="font-serif text-3xl text-gold">{t.year}</span>
-                <span className="mt-1 block text-xs text-sand">{t.title}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-          <Reveal>
-            <Link href="/fundador" className="group mt-10 inline-flex items-center gap-3 font-semibold text-gold">
-              <span className="relative">
-                Conoce la historia de {founder.name.split(" ")[0]}
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
-              </span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
-            </Link>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

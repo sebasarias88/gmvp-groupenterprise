@@ -23,7 +23,6 @@ export function Footer() {
           <Magnetic>
             <Link
               href="/contacto"
-              data-cursor="Hablemos"
               className="group grid h-40 w-40 place-items-center rounded-full bg-gold text-center font-bold text-onyx transition-colors hover:bg-gold-soft"
             >
               <span className="flex flex-col items-center gap-1">

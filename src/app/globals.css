@@ -29,8 +29,6 @@
   --accent: var(--color-gold);
   --on-accent: var(--color-onyx);
   --glow: rgba(212, 175, 55, 0.16);
-  --cursor: var(--color-gold);
-  --cursor-text: var(--color-onyx);
   color-scheme: dark;
 }
 
@@ -58,12 +56,6 @@ body {
 ::selection {
   background: var(--color-gold);
   color: var(--color-onyx);
-}
-
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button {
-  cursor: none;
 }
 
 :focus-visible {

@@ -102,7 +102,7 @@ export function Hero() {
             transition={{ duration: 1.4, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="hidden lg:block"
           >
-            <Link href="/invertir" aria-label="Invertir con GMVP" data-cursor="Invertir" className="group block">
+            <Link href="/invertir" aria-label="Invertir con GMVP" className="group block">
               <RotatingBadge text="Fondo de inversión · Capital privado · " className="h-40 w-40 text-gold" textClassName="font-mono">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-gold text-onyx transition-transform duration-500 group-hover:scale-110">
                   <ArrowUpRight className="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />

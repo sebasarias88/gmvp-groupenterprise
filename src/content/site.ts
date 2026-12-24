@@ -22,7 +22,6 @@ export const site = {
   nav: [
     { href: "/grupo", label: "El Grupo" },
     { href: "/portafolio", label: "Portafolio" },
-    { href: "/fundador", label: "Fundador" },
     { href: "/invertir", label: "Invertir" },
     { href: "/contacto", label: "Contacto" },
   ],
@@ -79,7 +78,7 @@ export const companies = [
     sector: "Sector financiero",
     name: "GMVP Credifinanzas S.A.S.",
     short: "Credifinanzas",
-    text: "Crédito rotativo y asesoría para iniciar o recuperar la vida crediticia comercial.",
+    text: "Asesoría financiera para iniciar o recuperar la vida crediticia, negociación de cartera en mora y compra de cartera castigada.",
     href: "https://gmvpcredifinanzas.com",
     external: true,
     tone: "#1B4E8F",
@@ -95,14 +94,24 @@ export const companies = [
     tone: "#7A5C2E",
   },
   {
-    slug: "muebles",
-    sector: "Sector madera",
-    name: "GMVP Muebles",
-    short: "Muebles",
-    text: "Fabricación de muebles y utensilios para el hogar y la oficina, con los más altos estándares de calidad.",
-    href: "/portafolio#muebles",
+    slug: "coexval",
+    sector: "Comercio exterior",
+    name: "C.I. Comercializadora Exportaciones del Valle S.A.S.",
+    short: "Coexval",
+    text: "Comercializadora y exportadora de todo tipo de mercancías legalmente permitidas.",
+    href: "/portafolio#coexval",
     external: false,
-    tone: "#5B3A29",
+    tone: "#1F6B5C",
+  },
+  {
+    slug: "gmvp-air",
+    sector: "Transporte aéreo",
+    name: "Aerolínea GMVP Air S.A.S.",
+    short: "GMVP Air",
+    text: "Compañía aérea de pasajeros, carga y chárter.",
+    href: "/portafolio#gmvp-air",
+    external: false,
+    tone: "#2B5C8A",
   },
 ] as const;
 
@@ -205,53 +214,6 @@ export const faqs = [
     a: "Los recursos se destinan a capital de trabajo y al fortalecimiento de la compañía y sus filiales.",
   },
 ];
-
-export const founder = {
-  name: "Gerberth Martín Vega Prada",
-  role: "Fundador y accionista",
-  intro:
-    "Nacido en Armenia, Quindío, desde muy joven se caracterizó por su inquietud por los negocios: vendía dulces en la escuela primaria y, en los años ochenta, traía mercancía desde Bogotá para pagar su colegio y sus gastos.",
-  team:
-    "Hoy lidera GMVP Group Enterprise S.A.S. junto a un equipo de asesores económicos, administrativos y jurídicos, con un profundo conocimiento de las empresas del grupo.",
-  timeline: [
-    {
-      year: "80s",
-      title: "El primer negocio",
-      text: "Comercializa mercancía traída de Bogotá para pagar sus estudios. Nace el emprendedor.",
-    },
-    {
-      year: "1987",
-      title: "Bogotá y las finanzas",
-      text: "Viaja en busca de oportunidades. Estudia y trabaja en bancos, donde nace su amor por las finanzas.",
-    },
-    {
-      year: "1995",
-      title: "Avianca",
-      text: "Tras graduarse como auxiliar de servicios a bordo en 1994, ingresa a Avianca y luego estudia aviación comercial.",
-    },
-    {
-      year: "2003",
-      title: "Edison, New Jersey",
-      text: "Se radica en Estados Unidos durante tres años, donde conoce nuevos procesos y modelos de negocio.",
-    },
-    {
-      year: "Regreso",
-      title: "Armenia, su ciudad natal",
-      text: "Crea minimercados, cooperativas de aporte y crédito, empresas de telecomunicaciones y fábricas de muebles.",
-    },
-    {
-      year: "2012",
-      title: "Nace GMVP Group",
-      text: "Inicia operaciones GMVP Group Enterprise S.A.S. en Medellín: un grupo de empresas con una misma visión.",
-    },
-    {
-      year: "2016",
-      title: "Fondo de inversión",
-      text: "Traslada la operación a Bogotá y crea el fondo de inversiones, incursionando con éxito en el sector financiero.",
-    },
-  ],
-  quote: "Lo más importante son las personas, el proceso y el producto.",
-};
 
 export const disclaimer =
   "La información de este sitio es de carácter informativo y no constituye una oferta pública de valores ni asesoría financiera personalizada. Toda inversión implica riesgos; consulte con un asesor antes de invertir.";

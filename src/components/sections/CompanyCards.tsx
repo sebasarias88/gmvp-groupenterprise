@@ -4,38 +4,36 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { companies } from "@/content/site";
-import { chartsTablet, officeMeeting, skylineBw } from "@/assets/images";
+import { airliner, containerYard, handshakeContract, skylineBw } from "@/assets/images";
 import { TiltCard } from "@/components/core/TiltCard";
 
-const photos = { credifinanzas: chartsTablet, construcciones: skylineBw, muebles: officeMeeting } as const;
+const photos = { credifinanzas: handshakeContract, construcciones: skylineBw, coexval: containerYard, "gmvp-air": airliner } as const;
 
 /** Tall photo cards for the group's companies, revealed with a staggered wipe. */
 export function CompanyCards() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-6 md:grid-cols-2">
       {companies.map((c, i) => (
         <motion.div
           key={c.slug}
           initial={{ clipPath: "inset(100% 0% 0% 0% round 28px)" }}
           whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)" }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          transition={{ duration: 1.2, delay: i * 0.12, ease: [0.76, 0, 0.24, 1] }}
-          className={i === 1 ? "md:mt-16" : ""}
+          transition={{ duration: 1.2, delay: (i % 2) * 0.12, ease: [0.76, 0, 0.24, 1] }}
         >
           <a
             id={c.slug}
             href={c.href}
             {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            data-cursor={c.external ? "Visitar" : "Ver"}
             className="group block scroll-mt-32"
           >
             <TiltCard max={5} className="rounded-[28px]">
-              <div className="relative h-[520px] overflow-hidden rounded-[28px] border border-line md:h-[580px]">
+              <div className="relative h-[480px] overflow-hidden rounded-[28px] border border-line md:h-[540px]">
                 <Image
                   src={photos[c.slug]}
                   alt=""
                   fill
-                  sizes="(min-width:768px) 33vw, 100vw"
+                  sizes="(min-width:768px) 50vw, 100vw"
                   className="img-grade img-grade-hover object-cover transition-transform duration-[1.4s] group-hover:scale-110"
                 />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-onyx via-onyx/55 to-onyx/10" />
@@ -49,8 +47,8 @@ export function CompanyCards() {
                   </div>
                   <div className="transition-transform duration-700 md:translate-y-6 md:group-hover:translate-y-0">
                     <h3 className="font-serif text-5xl leading-none text-champagne">{c.short}</h3>
-                    <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-stone">{c.name}</p>
-                    <p className="mt-5 leading-relaxed text-sand">{c.text}</p>
+                    <p className="mt-3 text-sm font-semibold text-gold">{c.name}</p>
+                    <p className="mt-4 max-w-md leading-relaxed text-sand">{c.text}</p>
                     <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold transition-opacity duration-700 md:opacity-0 md:group-hover:opacity-100">
                       {c.external ? "Visitar sitio" : "Conocer más"}
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />

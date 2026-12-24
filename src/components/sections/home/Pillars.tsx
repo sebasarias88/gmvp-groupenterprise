@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { pillars } from "@/content/site";
-import { boardroom, chartsTablet, handshakeContract, handshakeDark } from "@/assets/images";
+import { boardroom, handshakeContract, handshakeDark, teamTable } from "@/assets/images";
 import { ParallaxImage } from "@/components/core/ParallaxImage";
 import { SectionLabel } from "../SectionLabel";
 import { cn } from "@/lib/cn";
@@ -94,7 +94,7 @@ function Manifesto() {
   );
 }
 
-const panelImages = [boardroom, chartsTablet, handshakeDark];
+const panelImages = [boardroom, teamTable, handshakeDark];
 
 /** Three photo panels; the hovered one expands (desktop), they stack on mobile. */
 function PillarPanels() {
