@@ -23,7 +23,7 @@ const manifesto: Segment[] = [
 
 const facts = [
   { value: "2012", label: "Nace el grupo" },
-  { value: "3", label: "Compañías en portafolio" },
+  { value: "5", label: "Compañías en portafolio" },
   { value: "10–100", label: "Acciones por inversionista" },
 ];
 
