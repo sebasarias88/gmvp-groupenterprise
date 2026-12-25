@@ -28,12 +28,17 @@ export const site = {
 } as const;
 
 export const hero = {
-  eyebrow: "Fondo de inversión de capital privado",
-  lines: ["Sueña. Crea.", "Avanza."],
+  slogan: "Sueña. Crea. Avanza.",
   accent: "Es posible.",
   intro:
     "Somos un fondo de inversión de capital privado en crecimiento, con direccionamiento estratégico basado en las mejores prácticas de gobierno corporativo y gestión.",
 };
+
+export const facts = [
+  { value: "2012", label: "nace el grupo" },
+  { value: "5", label: "compañías en el grupo" },
+  { value: "10 a 100", label: "acciones por inversionista" },
+];
 
 export const pillars = [
   {
@@ -72,55 +77,52 @@ export const slogan = [
   },
 ];
 
+/** The holding is the fifth company of the group. */
+export const parentCompany = {
+  name: "GMVP Group Enterprise",
+  legalName: "GMVP Group Enterprise S.A.S.",
+  role: "Compañía matriz",
+  text: "Fondo de inversión de capital privado que administra el portafolio y conecta a las compañías del grupo.",
+};
+
 export const companies = [
   {
     slug: "credifinanzas",
     sector: "Sector financiero",
-    name: "GMVP Credifinanzas S.A.S.",
-    short: "Credifinanzas",
+    name: "Credifinanzas",
+    legalName: "GMVP Credifinanzas S.A.S.",
     text: "Asesoría financiera para iniciar o recuperar la vida crediticia, negociación de cartera en mora y compra de cartera castigada.",
-    href: "https://gmvpcredifinanzas.com",
-    external: true,
-    tone: "#1B4E8F",
+    website: "https://gmvpcredifinanzas.com",
+    status: null,
   },
   {
     slug: "construcciones",
     sector: "Construcción e inmobiliario",
-    name: "GMVP Construcciones e Inmobiliaria S.A.S.",
-    short: "Construcciones",
+    name: "Construcciones",
+    legalName: "GMVP Construcciones e Inmobiliaria S.A.S.",
     text: "Compraventa y arrendamiento de bienes inmuebles en todas sus categorías.",
-    href: "/portafolio#construcciones",
-    external: false,
-    tone: "#7A5C2E",
+    website: null,
+    status: null,
   },
   {
     slug: "coexval",
     sector: "Comercio exterior",
-    name: "C.I. Comercializadora Exportaciones del Valle S.A.S.",
-    short: "Coexval",
+    name: "Coexval",
+    legalName: "C.I. Comercializadora Exportaciones del Valle S.A.S.",
     text: "Comercializadora y exportadora de todo tipo de mercancías legalmente permitidas.",
-    href: "/portafolio#coexval",
-    external: false,
-    tone: "#1F6B5C",
+    website: null,
+    status: null,
   },
   {
     slug: "gmvp-air",
     sector: "Transporte aéreo",
-    name: "Aerolínea GMVP Air S.A.S.",
-    short: "GMVP Air",
-    text: "Compañía aérea de pasajeros, carga y chárter.",
-    href: "/portafolio#gmvp-air",
-    external: false,
-    tone: "#2B5C8A",
+    name: "GMVP Air",
+    legalName: "Aerolínea GMVP Air S.A.S.",
+    text: "Compañía aérea en proyecto: pasajeros, carga y chárter.",
+    website: null,
+    status: "En proyecto",
   },
 ] as const;
-
-export const stats = [
-  { value: 10, suffix: "", label: "acciones como compra mínima" },
-  { value: 100, suffix: "", label: "acciones como tope por inversionista" },
-  { value: 4, suffix: "", label: "meses entre cada pago de dividendos" },
-  { value: 60, suffix: "", label: "meses de horizonte autorizado de inversión" },
-];
 
 export const about = {
   history:
@@ -164,11 +166,11 @@ export const investor = {
     "Productos y servicios de alta calidad",
   ],
   journey: [
-    { step: "01", title: "Asesoría", text: "Un asesor te orienta hacia la inversión más acorde para ti." },
-    { step: "02", title: "Compra de acciones", text: "Desde 10 y hasta 100 acciones, de contado o por cuotas mensuales." },
-    { step: "03", title: "Título", text: "Si pagas por cuotas, recibes tu título al cancelar la última cuota del plan." },
-    { step: "04", title: "Dividendos", text: "Cada cuatro meses, tras el primer ciclo operacional, consignados en tu cuenta registrada." },
-    { step: "05", title: "Liquidez", text: "Horizonte autorizado de 60 meses; puedes vender a un tercero, y el grupo podría recomprar a partir del mes 30." },
+    { title: "Asesoría", text: "Un asesor te orienta hacia la inversión más acorde para ti." },
+    { title: "Compra de acciones", text: "Desde 10 y hasta 100 acciones, de contado o por cuotas mensuales." },
+    { title: "Título", text: "Si pagas por cuotas, recibes tu título al cancelar la última cuota del plan." },
+    { title: "Dividendos", text: "Cada cuatro meses, tras el primer ciclo operacional, consignados en tu cuenta registrada." },
+    { title: "Liquidez", text: "Horizonte autorizado de 60 meses; puedes vender a un tercero, y el grupo podría recomprar a partir del mes 30." },
   ],
 };
 

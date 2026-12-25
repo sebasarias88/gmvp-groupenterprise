@@ -3,27 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowUpRight } from "lucide-react";
-import { Logo } from "./Logo";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { Magnetic } from "@/components/core/Magnetic";
+import { whatsappLink } from "@/lib/whatsapp";
+import { Logo } from "./Logo";
 
 export function Header() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 40);
-    setHidden(y > prev && y > 300 && !open);
-  });
-
-  // Close the mobile menu after navigating.
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
@@ -31,43 +22,38 @@ export function Header() {
   }
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    if (open) window.__lenis?.stop();
-    else window.__lenis?.start();
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
   }, [open]);
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? "-110%" : "0%" }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-x-0 top-0 z-[70] px-4 pt-4 md:px-8"
-      >
-        <div
-          className={cn(
-            "mx-auto flex max-w-[1400px] items-center justify-between rounded-full px-4 py-3 transition-all duration-500 md:px-6",
-            scrolled || open ? "border border-white/10 bg-onyx/70 backdrop-blur-xl" : "border border-transparent",
-          )}
-        >
-          <Link href="/" aria-label="GMVP Group Enterprise — inicio" className="text-champagne">
+      <header className="sticky top-0 z-[70] border-b border-line bg-white">
+        <div className="shell flex items-center justify-between gap-6 py-3">
+          <Link href="/" aria-label="GMVP Group Enterprise, inicio">
             <Logo />
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
             {site.nav.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={cn(
-                    "relative rounded-full px-4 py-2 text-sm font-medium text-sand transition-colors hover:text-champagne",
-                    active && "text-champagne",
-                  )}
+                  aria-current={active ? "page" : undefined}
+                  className={cn("border-b-2 py-2 font-semibold transition-colors", active ? "border-red text-red" : "border-transparent hover:text-red")}
                 >
-                  {active && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]" />
-                  )}
                   {item.label}
                 </Link>
               );
@@ -75,60 +61,51 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Magnetic className="hidden md:inline-flex">
-              <Link
-                href="/invertir"
-                className="group inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-onyx transition-colors hover:bg-gold-soft"
-              >
-                Quiero invertir
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
-              </Link>
-            </Magnetic>
+            <Link href="/invertir" className="btn btn-red max-sm:hidden">
+              Quiero invertir
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
-              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/15 lg:hidden"
+              className="relative grid h-12 w-12 place-items-center rounded-[10px] border-[1.5px] border-line lg:hidden"
             >
-              <span className={cn("absolute h-px w-5 bg-champagne transition-transform duration-500", open ? "rotate-45" : "-translate-y-1")} />
-              <span className={cn("absolute h-px w-5 bg-champagne transition-transform duration-500", open ? "-rotate-45" : "translate-y-1")} />
+              <span className={cn("absolute h-0.5 w-5 rounded bg-ink transition-transform duration-300", open ? "rotate-45" : "-translate-y-1")} />
+              <span className={cn("absolute h-0.5 w-5 rounded bg-ink transition-transform duration-300", open ? "-rotate-45" : "translate-y-1")} />
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[65] flex flex-col justify-between bg-coal px-6 pb-10 pt-32"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-[65] flex flex-col justify-between gap-8 overflow-y-auto bg-white px-5 pb-8 pt-28 sm:px-8 lg:hidden"
           >
-            <nav aria-label="Móvil" className="flex flex-col gap-2">
-              {[{ href: "/", label: "Inicio" }, ...site.nav].map((item, i) => (
-                <motion.div
+            <nav aria-label="Móvil">
+              {[{ href: "/", label: "Inicio" }, ...site.nav].map((item) => (
+                <Link
                   key={item.href}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 + i * 0.06, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn("flex items-center justify-between border-b border-line py-4 text-[1.65rem] font-bold tracking-[-0.025em]", pathname === item.href && "text-red")}
                 >
-                  <Link href={item.href} className="flex items-baseline gap-4 font-serif text-5xl text-champagne">
-                    <span className="font-mono text-xs text-gold">0{i + 1}</span>
-                    {item.label}
-                  </Link>
-                </motion.div>
+                  {item.label}
+                  <ArrowUpRight className="h-6 w-6 text-red" aria-hidden />
+                </Link>
               ))}
             </nav>
-            <div className="space-y-2 text-sm text-sand">
-              <a href={site.phoneHref} className="block">{site.phone}</a>
-              <a href={`mailto:${site.emails.management}`} className="block">{site.emails.management}</a>
-            </div>
-          </motion.div>
+            <a href={whatsappLink("Hola, me interesa conocer cómo invertir en GMVP Group Enterprise.")} target="_blank" rel="noopener noreferrer" className="btn btn-red">
+              Escríbenos por WhatsApp
+            </a>
+          </m.div>
         )}
       </AnimatePresence>
     </>

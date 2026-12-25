@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "motion", "gsap"],
+    optimizePackageImports: ["lucide-react", "motion"],
   },
   // Keep old WordPress URLs working (SEO + shared links).
   async redirects() {

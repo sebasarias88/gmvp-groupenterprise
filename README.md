@@ -2,19 +2,16 @@
 
 Sitio web de **gmvpgroupenterprise.com**, reconstruido desde cero con el contenido del sitio original.
 
-Concepto visual: **Private Equity Luxury** — negro ónix, oro viejo, serif editorial (Instrument Serif + Manrope + JetBrains Mono).
+Concepto visual: **En ascenso**. Blanco con rojo de marca; las compañías del grupo forman una gráfica que sube y el avión la sigue. El dorado es solo acento. Tipografía: Onest para textos y títulos, Fraunces para el eslogan y los títulos de página.
 
 ## Lo que incluye
 
-- Preloader con contador y cortina dorada (una vez por sesión)
-- Hero con **skyline generativo en canvas** (ventanas que se encienden, parallax con el mouse y el scroll)
-- **Ticker de divisas en vivo** contra el peso (`/api/markets`, cache 1 h) — reemplaza el widget de TradingView
-- Manifiesto que se ilumina palabra por palabra con el scroll
-- **Lema “Sueña · Crea · Avanza · Es posible” en scroll horizontal fijado**
-- Tarjetas de compañías con tilt 3D y spotlight
-- **Simulador de ruta del inversionista** (10–100 acciones, contado/cuotas, título, dividendos cada 4 meses, ventana de recompra)
+- Portada con el eslogan en una sola línea, barras que crecen y avión que asciende con el scroll
+- **Tasas de cambio** frente al peso, actualizadas cada hora en el servidor (`src/lib/rates.ts`); si la fuente falla, la franja no se muestra
+- Compañía matriz y cuatro compañías (GMVP Air marcada como "En proyecto")
+- Lema “Sueña · Crea · Avanza · Es posible” en escalera
+- **Simulador del inversionista** (10 a 100 acciones, contado o cuotas); acepta `/invertir?acciones=40`
 - FAQ con buscador sin tildes + JSON-LD FAQPage
-- Transiciones de página, footer con wordmark en parallax
 
 **Páginas:** `/` · `/grupo` · `/portafolio` · `/invertir` · `/contacto` · `/privacidad`
 
@@ -22,8 +19,9 @@ Concepto visual: **Private Equity Luxury** — negro ónix, oro viejo, serif edi
 
 - **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
 - **Tailwind CSS 4** (tokens de diseño en `src/app/globals.css`, bloque `@theme`)
-- **GSAP + ScrollTrigger** (secciones fijadas, scroll horizontal, scrub), **Lenis** (smooth scroll) y **Motion** (Framer Motion) para microinteracciones
-- Fuentes autoalojadas con **Fontsource** (sin dependencia de Google Fonts)
+- Animaciones en **CSS puro**, activadas por un solo `IntersectionObserver` (`data-reveal` → `data-in`)
+- **Motion** (con `LazyMotion`) solo donde hay interacción: menú, simulador, preguntas y formulario
+- Fuentes autoalojadas con `next/font/local` (dos archivos, 51 KB en total)
 - `lucide-react` para iconos
 
 ## Arrancar
@@ -41,13 +39,11 @@ yarn lint
 src/
   app/                  rutas (App Router), metadata, sitemap, robots, OG image, api/
   components/
-    core/               animación y UI reutilizable (SmoothScroll, SplitHeading, ScrubText,
-                        Reveal, Counter, Magnetic, TiltCard, Marquee, Accordion,
-                        ContactForm, WhatsAppButton…)
-    layout/             Header, Footer, Logo, Preloader
-    sections/           secciones de cada página
+    core/               MotionProvider, RevealObserver, Accordion, ContactForm, WhatsAppButton
+    layout/             Header, Footer, Logo
+    sections/           Hero, Companies, SloganSteps, Journey, InvestorSimulator…
   content/              ⭐ TODOS los textos y datos del sitio (editar aquí)
-  lib/                  utilidades (cn, gsap, intro, useMediaQuery)
+  lib/                  utilidades (cn, rates, whatsapp, style, motion-features)
 ```
 
 ## Formulario de contacto
@@ -71,15 +67,15 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 
 ## Accesibilidad y rendimiento
 
-- Respeta `prefers-reduced-motion` (desactiva smooth scroll, preloader y animaciones pesadas).
-- Enlace “Saltar al contenido”, foco visible, roles ARIA en tabs/acordeones.
+- Respeta `prefers-reduced-motion` (todo aparece en su estado final, sin movimiento).
+- Enlace “Saltar al contenido”, foco visible, menú, simulador y preguntas usables con teclado.
 - SEO: metadata por página, Open Graph generado, JSON-LD, `sitemap.xml` y `robots.txt`.
 
 ## Pendientes con el cliente
 
-- [ ] Logo oficial en SVG/PNG → reemplazar `src/components/layout/Logo.tsx` y `src/app/icon.svg`
 - [ ] Confirmar correo principal (hoy: gerencia@) y si el +57 313 694 0102 tiene WhatsApp
 - [ ] “Grupo Empresarial Kapital One S.A.S.” aparecía en las FAQ originales: se generalizó a “el grupo”; confirmar
 - [ ] Valor por acción y planes de cuotas reales → `src/content/invest.ts` (`sharePrice`, `installmentOptions`)
-- [ ] Fotos reales de Coexval (puerto, bodega, carga) y de GMVP Air; hoy se usan imágenes 3D
+- [ ] Fotos reales de Construcciones, Coexval y GMVP Air; hoy se usan imágenes 3D
+- [ ] Cuando GMVP Air tenga permiso de operación: quitar `status` y ajustar el texto en `src/content/site.ts`
 - [ ] Revisión legal del texto de privacidad y del disclaimer

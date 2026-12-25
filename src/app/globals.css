@@ -1,253 +1,241 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens: GMVP Group — "Private Equity Luxury" ---------- */
+/* ---------- Design tokens: GMVP Group, white with brand red ---------- */
 @theme {
-  --color-onyx: #0b0a08;
-  --color-coal: #12100c;
-  --color-ash: #1c1912;
-  --color-line: #2a2519;
-  --color-gold: #d4af37;
-  --color-gold-soft: #f1d67a;
-  --color-gold-deep: #a8862a;
-  --color-champagne: #f5efe0;
-  --color-sand: #b9b09c;
-  --color-stone: #8f8672;
-  --color-ruby: #c8102e;
+  --color-red: #d5121c;
+  --color-red-bright: #ec2630;
+  --color-red-deep: #ad0b14;
+  --color-gold: #f2b01a;
+  --color-ink: #2b0c10;
+  --color-muted: #65484c;
+  --color-line: #e9dfde;
+  --color-line-strong: #dfd2d0;
+  --color-mist: #f7f4f3;
 
-  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), "Times New Roman", serif;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --bg: var(--color-onyx);
-  --fg: var(--color-champagne);
-  --muted: var(--color-sand);
-  --line: var(--color-line);
-  --accent: var(--color-gold);
-  --on-accent: var(--color-onyx);
-  --glow: rgba(212, 175, 55, 0.16);
-  color-scheme: dark;
+  /* Read by the contact form. */
+  --fg: var(--color-ink);
+  --muted: var(--color-muted);
+  --line: #cdb9b8;
+  --accent: var(--color-red);
+  color-scheme: light;
 }
 
 html {
-  background: var(--bg);
-  color: var(--fg);
+  background: #fff;
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
 }
 
 body {
   font-family: var(--font-sans);
-  background: var(--bg);
   overflow-x: clip;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-onyx);
+  background: var(--color-red);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 3px solid var(--color-gold);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* Film grain overlay */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 8s steps(10) infinite;
+/* Grid children may shrink below their content width (no horizontal overflow on phones). */
+.grid > * {
+  min-width: 0;
 }
 
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  30% { transform: translate(3%, -15%); }
-  50% { transform: translate(12%, 9%); }
-  70% { transform: translate(9%, 4%); }
-  90% { transform: translate(-1%, 7%); }
-}
-
-.marquee-track {
-  animation: marquee linear infinite;
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
-}
-
-.text-gold-gradient {
-  background: linear-gradient(100deg, #a8862a 0%, #f1d67a 35%, #d4af37 60%, #a8862a 100%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 6s ease-in-out infinite;
-}
-@keyframes shine {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.hairline {
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1376px] px-5 sm:px-8;
+  }
+  .section {
+    @apply py-18 md:py-28;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-6 py-4 text-center font-bold leading-tight transition-colors duration-200;
+  }
+  .btn-red {
+    @apply bg-red text-white hover:bg-red-deep;
+  }
+  .btn-white {
+    @apply bg-white text-red-deep hover:bg-mist;
+  }
+  .btn-line {
+    @apply border-[1.5px] border-ink bg-white text-ink hover:bg-ink hover:text-white;
+  }
+  .title-slogan {
+    @apply font-display text-[12.4vw] font-[460] leading-[1.02] tracking-[-0.022em] md:whitespace-nowrap md:text-[min(7.7vw,6.95rem)];
+  }
+  .title-page {
+    @apply font-display text-[clamp(2.6rem,12.4vw,3.5rem)] font-[460] leading-[1.02] tracking-[-0.022em] md:text-7xl xl:text-[5.4rem];
+  }
+  .title-lg {
+    @apply text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.045em] md:text-[3.7rem];
+  }
+  .title-md {
+    @apply text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] md:text-[2.1rem];
+  }
+  .bg-brand {
+    background: linear-gradient(120deg, var(--color-red-bright), var(--color-red) 45%, var(--color-red-deep));
   }
 }
 
-/* Range inputs */
-input[type="range"] {
-  -webkit-appearance: none;
+/* ---------- Motion ----------
+   Everything below runs in CSS. RevealObserver only sets data-in when a block
+   scrolls into view, so scrolling never runs JavaScript per frame. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="up"] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s var(--ease-expo),
+      transform 0.7s var(--ease-expo);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-reveal="up"][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Photos open from the bottom, like a bar that grows. */
+  [data-reveal="grow"] > .grow {
+    clip-path: inset(100% 0 0 0 round 14px);
+    transition: clip-path 1s var(--ease-expo);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-reveal="grow"][data-in] > .grow {
+    clip-path: inset(0 0 0 0 round 14px);
+  }
+
+  /* Hero: transform only, so the text counts for LCP on first paint. */
+  .rise {
+    animation: rise 0.8s var(--ease-expo) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .bar {
+    animation: bar 1.1s var(--ease-expo) backwards;
+    animation-delay: calc(120ms + var(--i, 0) * 130ms);
+  }
+  .fly {
+    animation: fly 1.9s cubic-bezier(0.22, 0.8, 0.26, 1) 0.25s backwards;
+  }
+  .hover-air {
+    animation: hover-air 7s ease-in-out 2.2s infinite alternate;
+  }
+  /* The aircraft keeps climbing while the page scrolls, without JavaScript. */
+  @supports (animation-timeline: scroll()) {
+    .climb {
+      animation: climb linear both;
+      animation-timeline: scroll();
+      animation-range: 0 700px;
+    }
+  }
+
+  .rail {
+    transform: scale(var(--from-x, 0), var(--from-y, 1));
+    transform-origin: top left;
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+  }
+  [data-in] .rail {
+    transform: none;
+  }
+
+  .ticker-track {
+    animation: ticker 44s linear infinite;
+  }
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(22px);
+  }
+}
+@keyframes bar {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate(-46%, 62%);
+  }
+}
+@keyframes hover-air {
+  to {
+    transform: translateY(-9px);
+  }
+}
+@keyframes climb {
+  to {
+    transform: translate(58%, -30%);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Range input ---------- */
+.range {
   appearance: none;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--line);
+  height: 30px;
+  background: linear-gradient(90deg, var(--color-red) var(--fill), var(--color-line-strong) var(--fill)) center / 100% 6px no-repeat;
+  cursor: pointer;
 }
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent);
-  cursor: grab;
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 7px solid var(--color-red);
+  background: #fff;
 }
-input[type="range"]::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 7px solid var(--color-red);
+  background: #fff;
 }
-
-/* ---------- v2 utilities ---------- */
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-.spin-slow { animation: spin-slow 22s linear infinite; transform-origin: 50% 50%; }
-
-/* Warm, low-key grading so stock photos sit inside the black & gold palette */
-.img-grade { filter: grayscale(0.35) contrast(1.05) brightness(0.72) sepia(0.18); }
-.img-grade-hover { transition: filter 0.9s var(--ease-expo), transform 1.2s var(--ease-expo); }
-.group:hover .img-grade-hover { filter: grayscale(0) contrast(1.05) brightness(0.85) sepia(0.05); }
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-champagne) 45%, transparent);
-}
-.text-outline-gold {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-gold);
-}
-
-/* Thin gold frame corners */
-.frame-corners { position: relative; }
-.frame-corners::before,
-.frame-corners::after {
-  content: "";
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-color: var(--color-gold);
-  pointer-events: none;
-  z-index: 5;
-}
-.frame-corners::before { top: 14px; left: 14px; border-top: 1px solid; border-left: 1px solid; }
-.frame-corners::after { bottom: 14px; right: 14px; border-bottom: 1px solid; border-right: 1px solid; }
-
-/* ---------- Performance & mobile ---------- */
-/* Touch devices use native scrolling (Lenis is disabled there). */
-@media (pointer: coarse) {
-  html { scroll-behavior: smooth; }
-  /* The animated grain layer costs a lot of GPU time on phones. */
-  .grain::after { display: none; }
-}
-/* Skip rendering work for long off-screen sections until they get close. */
-.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-
-/* CSS-only hero word reveal (starts on first paint; no JS needed) */
-.split-word {
-  transform: translateY(115%) rotate(4deg);
-  opacity: 0;
-}
-html[data-intro="done"] .split-word {
-  animation: split-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
-}
-@keyframes split-in {
-  to { transform: none; opacity: 1; }
-}
-/* CSS-only entrance for hero copy and buttons */
-/* Transform-only on purpose: text stays visible (opacity 1) from the very first
-   paint, so it counts for LCP immediately; the page curtain covers the slide. */
-.intro-fade {
-  transform: translateY(18px);
-}
-html[data-intro="done"] .intro-fade {
-  animation: intro-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes intro-fade {
-  to { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .split-word, .intro-fade { transform: none; opacity: 1; animation: none !important; }
-}
-
-/* Page transition (template.tsx) */
-.page-curtain {
-  transform-origin: top;
-  animation: curtain-up 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-@keyframes curtain-up {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(0); visibility: hidden; }
-}
-.page-enter {
-  animation: page-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-@keyframes page-enter {
-  from { transform: translateY(24px); }
-  to { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-curtain { display: none; }
-  .page-enter { animation: none; }
-}
-
-/* Grid children may shrink below their content width (prevents horizontal overflow on phones). */
-.grid > * { min-width: 0; }
-
-/* Returning visitors / phones: the pre-paint script sets data-skip-intro, so the
-   server-rendered preloader never covers the page while JS hydrates. */
-html[data-skip-intro] .preloader-root { display: none; }
-
-/* Inner-page hero photo: slides open on desktop only (CSS, so phones paint it instantly). */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .hero-clip { clip-path: inset(0 0 0 100%); }
-  html[data-intro="done"] .hero-clip { animation: hero-clip 1.6s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards; }
-}
-@keyframes hero-clip { to { clip-path: inset(0 0 0 0); } }

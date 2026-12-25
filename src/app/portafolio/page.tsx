@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { skylineBw } from "@/assets/images";
-import { CompanyCards } from "@/components/sections/CompanyCards";
+import { ArrowUpRight } from "lucide-react";
+import { containerYard } from "@/assets/images";
+import { CompanyPhoto } from "@/components/sections/CompanyPhoto";
 import { PageHero } from "@/components/sections/PageHero";
-import { SectionLabel } from "@/components/sections/SectionLabel";
-import { Reveal } from "@/components/core/Reveal";
-import { Marquee } from "@/components/core/Marquee";
+import { ParentCard } from "@/components/sections/ParentCard";
+import { companies } from "@/content/site";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Portafolio de compañías",
@@ -12,37 +13,43 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portafolio" },
 };
 
-const sectors = ["Sector financiero", "Construcción", "Inmobiliario", "Comercio exterior", "Exportaciones", "Transporte aéreo", "Carga y chárter"];
-
 export default function PortfolioPage() {
   return (
     <>
-      <PageHero image={skylineBw}
-        label="Portafolio de compañías"
-        lines={["Inversiones", { text: "en movimiento.", className: "italic text-gold" }]}
+      <PageHero
+        image={containerYard}
+        position="60% 50%"
+        title="Inversiones en movimiento."
         intro="Gestionamos activamente un portafolio de compañías en Colombia. Cada una opera con autonomía y se fortalece con las sinergias del grupo."
       />
-      <div className="border-y border-line py-6">
-        <Marquee speed={30}>
-          {sectors.map((s) => (
-            <span key={s} className="mx-10 flex items-center gap-10 font-serif text-5xl italic text-champagne/80 md:text-7xl">
-              {s}
-              <span className="h-3 w-3 rotate-45 bg-gold" aria-hidden />
-            </span>
+      <section className="shell pb-18 pt-14 md:pb-28 md:pt-20">
+        <h2 className="sr-only">Compañías del grupo</h2>
+        <ParentCard />
+        <div className="mt-14 space-y-16 md:mt-20 md:space-y-24">
+          {companies.map((c, i) => (
+            <article key={c.slug} id={c.slug} data-reveal="grow" className="group grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-14">
+              <CompanyPhoto company={c} sizes="(min-width:1376px) 750px, (min-width:1024px) 57vw, 92vw" className={cn("h-[250px] sm:h-[380px] lg:col-span-7 lg:h-[470px]", i % 2 === 1 && "lg:order-2")} />
+              <div className="lg:col-span-5">
+                <p className="text-lg text-muted">{c.sector}</p>
+                <h3 className="title-lg mt-1 lg:text-5xl xl:text-[3.7rem]">{c.name}</h3>
+                <p className="mt-2 text-lg font-semibold leading-snug text-red">{c.legalName}</p>
+                <p className="mt-4 text-lg leading-relaxed text-muted">{c.text}</p>
+                {c.website && (
+                  <a href={c.website} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6">
+                    Visitar sitio <ArrowUpRight className="h-5 w-5" aria-hidden />
+                  </a>
+                )}
+              </div>
+            </article>
           ))}
-        </Marquee>
-      </div>
-      <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-36">
-        <CompanyCards />
+        </div>
       </section>
-      <section className="mx-auto max-w-[1400px] px-6 pb-28 md:px-10 md:pb-40">
-        <div className="rounded-[32px] border border-line bg-coal p-8 md:p-16">
-          <SectionLabel>Criterio de inversión</SectionLabel>
-          <Reveal>
-            <p className="max-w-4xl font-serif text-3xl leading-[1.15] text-champagne md:text-5xl">
-              Antes de sumar una compañía al grupo analizamos su rentabilidad, operatividad, trayectoria y competitividad, su equipo gerencial y la calidad de sus productos y servicios.
-            </p>
-          </Reveal>
+      <section className="bg-mist">
+        <div className="shell grid gap-5 py-16 md:py-24 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+          <h2 className="title-md">Criterio de inversión</h2>
+          <p data-reveal="up" className="text-2xl font-semibold leading-snug tracking-[-0.025em] md:text-[2.1rem]">
+            Antes de sumar una compañía al grupo analizamos su rentabilidad, operatividad, trayectoria y competitividad, su equipo gerencial y la calidad de sus productos y servicios.
+          </p>
         </div>
       </section>
     </>

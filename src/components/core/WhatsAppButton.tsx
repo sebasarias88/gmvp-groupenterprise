@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -25,17 +26,17 @@ export function WhatsAppButton({ phone, message, teaser }: { phone: string; mess
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-[80] flex items-center gap-3 md:bottom-8 md:right-8">
+    <div className="fixed bottom-4 right-4 z-[60] flex items-center gap-3 md:bottom-8 md:right-8">
       <AnimatePresence>
         {showTeaser && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 16, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 16, scale: 0.95 }}
-            className="hidden max-w-[240px] rounded-2xl bg-white px-4 py-3 text-sm font-medium text-neutral-900 shadow-2xl sm:block"
+            className="hidden max-w-[240px] rounded-2xl bg-white px-4 py-3 text-sm font-medium text-ink shadow-[0_10px_30px_-10px_rgba(43,12,16,0.45)] sm:block"
           >
             {teaser}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <a
@@ -43,9 +44,8 @@ export function WhatsAppButton({ phone, message, teaser }: { phone: string; mess
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escríbenos por WhatsApp"
-        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_40px_-8px_rgba(37,211,102,0.7)] transition-transform hover:scale-110"
+        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_-6px_rgba(43,12,16,0.5)] transition-transform hover:scale-105"
       >
-        <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" aria-hidden />
         <WhatsAppIcon className="relative h-7 w-7" />
       </a>
     </div>
