@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { boardroom, officeMeeting } from "@/assets/images";
-import { ParallaxImage } from "@/components/core/ParallaxImage";
-import { about } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
-import { SectionLabel } from "@/components/sections/SectionLabel";
-import { Reveal, RevealGroup, RevealItem } from "@/components/core/Reveal";
-import { ScrubText } from "@/components/core/ScrubText";
-import { SplitHeading } from "@/components/core/SplitHeading";
-import { ValuesList } from "@/components/sections/about/ValuesList";
+import { about } from "@/content/site";
+import { order } from "@/lib/style";
 
 export const metadata: Metadata = {
   title: "El Grupo",
@@ -18,56 +14,44 @@ export const metadata: Metadata = {
 export default function GroupPage() {
   return (
     <>
-      <PageHero image={boardroom} label="Quiénes somos" lines={["Una matriz", { text: "que crea valor.", className: "italic text-gold" }]} intro={about.history} />
+      <PageHero image={boardroom} position="70% 60%" title="Una matriz que crea valor." intro={about.history} />
 
-      <section className="mx-auto max-w-[1400px] px-6 pb-28 md:px-10 md:pb-40">
-        <RevealGroup className="grid gap-6 md:grid-cols-2">
-          {[
-            { k: "Misión", v: about.mission },
-            { k: "Visión", v: about.vision },
-          ].map((b) => (
-            <RevealItem key={b.k} className="rounded-[28px] border border-line bg-coal p-8 md:p-12">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-gold">{b.k}</span>
-              <p className="mt-10 font-serif text-2xl leading-[1.2] sm:text-3xl text-champagne md:text-4xl">{b.v}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </section>
-
-      <section className="mx-auto max-w-[1400px] px-6 pb-28 md:px-10 md:pb-40">
-        <ParallaxImage src={officeMeeting} alt="Equipo de GMVP en sala de reuniones" className="frame-corners h-[60svh] min-h-[420px] rounded-[32px]" imageClassName="img-grade">
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-onyx/90 via-transparent to-transparent" />
-          <p className="absolute bottom-8 left-8 right-8 max-w-2xl font-serif text-2xl leading-tight sm:text-3xl text-champagne md:bottom-12 md:left-12 md:text-5xl">
-            Un portafolio dinámico, administrado con <em className="text-gold">gobierno corporativo.</em>
-          </p>
-        </ParallaxImage>
-      </section>
-
-      <section className="border-y border-line bg-coal py-28 md:py-40">
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <SectionLabel>Valores corporativos</SectionLabel>
-          <ValuesList values={about.values} />
-          <Reveal>
-            <p className="mt-16 max-w-3xl text-lg leading-relaxed text-sand">{about.culture}</p>
-          </Reveal>
+      <section className="shell grid gap-5 pt-14 md:grid-cols-2 md:pt-20">
+        <div data-reveal="up" className="bg-brand rounded-[14px] p-6 text-white sm:p-10">
+          <h2 className="title-md">Misión</h2>
+          <p className="mt-4 text-lg leading-relaxed md:text-xl">{about.mission}</p>
+        </div>
+        <div data-reveal="up" style={order(1)} className="rounded-[14px] border-2 border-red p-6 sm:p-10">
+          <h2 className="title-md">Visión</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted md:text-xl">{about.vision}</p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1400px] gap-14 px-6 py-28 md:px-10 md:py-40 lg:grid-cols-[1fr_1.5fr]">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionLabel>Objetivo estratégico</SectionLabel>
-          <SplitHeading
-            lines={["Administración", { text: "basada en valor.", className: "italic text-gold" }]}
-            className="font-serif text-5xl leading-[0.95] text-champagne md:text-7xl"
-          />
+      <section className="shell section grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div data-reveal="up">
+          <h2 className="title-lg">Valores corporativos</h2>
+          <ul className="mt-8 border-b border-line">
+            {about.values.map((v) => (
+              <li key={v} className="border-t border-line py-4 text-xl font-bold tracking-[-0.025em] md:text-2xl">{v}</li>
+            ))}
+          </ul>
         </div>
-        <div className="space-y-14">
-          {about.objective.map((p, i) => (
-            <div key={i} className="grid grid-cols-[auto_1fr] gap-6 border-t border-line pt-8">
-              <span className="font-mono text-xs text-gold">0{i + 1}</span>
-              <ScrubText text={p} className="text-xl leading-relaxed text-champagne md:text-2xl" />
-            </div>
-          ))}
+        <div data-reveal="grow" className="flex flex-col">
+          <div className="grow relative min-h-[260px] overflow-hidden rounded-[14px] sm:min-h-[380px]">
+            <Image src={officeMeeting} alt="Equipo reunido en una sala de juntas" fill sizes="(min-width:1024px) 660px, 92vw" className="object-cover" />
+          </div>
+          <p className="mt-6 text-lg leading-relaxed text-muted">{about.culture}</p>
+        </div>
+      </section>
+
+      <section className="bg-mist">
+        <div className="shell section">
+          <h2 data-reveal="up" className="title-lg max-w-3xl">Administración basada en valor</h2>
+          <div className="mt-10 grid gap-x-14 gap-y-9 md:mt-14 md:grid-cols-2">
+            {about.objective.map((p, i) => (
+              <p key={p} data-reveal="up" style={order(i % 2)} className="border-t-[3px] border-red pt-5 text-lg leading-relaxed">{p}</p>
+            ))}
+          </div>
         </div>
       </section>
     </>

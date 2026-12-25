@@ -9,13 +9,14 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "motion", "gsap"],
+    optimizePackageImports: ["lucide-react", "motion"],
   },
   // Keep old WordPress URLs working (SEO + shared links).
   async redirects() {
     return [
       { source: "/quienes_somos", destination: "/grupo", permanent: true },
-      { source: "/equipo", destination: "/fundador", permanent: true },
+      { source: "/equipo", destination: "/grupo", permanent: true },
+      { source: "/fundador", destination: "/grupo", permanent: true },
       { source: "/portafolio-de-companas", destination: "/portafolio", permanent: true },
       { source: "/preguntas-frecuentes", destination: "/invertir#preguntas", permanent: true },
       { source: "/contactenos", destination: "/contacto", permanent: true },

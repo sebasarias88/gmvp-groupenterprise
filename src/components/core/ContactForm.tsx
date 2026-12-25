@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -57,9 +58,9 @@ export function ContactForm({ whatsapp, className, privacyHref = "/privacidad" }
   }
 
   const field =
-    "peer w-full rounded-2xl border border-[var(--line)] bg-transparent px-5 pb-3 pt-7 text-base text-[var(--fg)] outline-none transition-colors placeholder-transparent focus:border-[var(--accent)]";
+    "peer w-full rounded-[10px] border-[1.5px] border-[var(--line)] bg-white px-4 pb-3 pt-7 text-base text-[var(--fg)] outline-none transition-colors placeholder-transparent focus:border-[var(--accent)]";
   const label =
-    "pointer-events-none absolute left-5 top-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)] transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-focus:top-2.5 peer-focus:text-xs peer-focus:uppercase peer-focus:tracking-[0.14em]";
+    "pointer-events-none absolute left-4 top-2.5 text-xs font-semibold text-[var(--muted)] transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-focus:top-2.5 peer-focus:text-xs";
 
   return (
     <form onSubmit={onSubmit} className={cn("grid gap-4", className)} noValidate={false}>
@@ -83,7 +84,7 @@ export function ContactForm({ whatsapp, className, privacyHref = "/privacidad" }
       </div>
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <label className="flex items-start gap-3 text-sm text-[var(--muted)]">
-        <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-[var(--accent)]" />
+        <input type="checkbox" name="consent" required className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent)]" />
         <span>
           Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y la{" "}
           <a href={privacyHref} className="underline underline-offset-4 hover:text-[var(--fg)]">política de privacidad</a>.
@@ -94,22 +95,22 @@ export function ContactForm({ whatsapp, className, privacyHref = "/privacidad" }
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center gap-3 rounded-full bg-[var(--accent)] px-7 py-4 font-semibold text-[var(--on-accent)] transition-transform hover:scale-[1.03] disabled:opacity-60"
+          aria-busy={status === "sending"}
+          className="btn btn-red group max-sm:w-full"
         >
-          {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
           Enviar mensaje
-          <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
         </button>
         <AnimatePresence>
           {status === "sent" && (
-            <motion.span initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]" role="status">
+            <m.span initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]" role="status">
               <Check className="h-4 w-4" /> ¡Gracias! Te contactaremos muy pronto.
-            </motion.span>
+            </m.span>
           )}
           {status === "error" && error && (
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-sm text-red-400" role="alert">
+            <m.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-sm text-red-deep" role="alert">
               {error}
-            </motion.span>
+            </m.span>
           )}
         </AnimatePresence>
       </div>

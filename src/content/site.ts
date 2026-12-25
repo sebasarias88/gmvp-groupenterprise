@@ -22,19 +22,23 @@ export const site = {
   nav: [
     { href: "/grupo", label: "El Grupo" },
     { href: "/portafolio", label: "Portafolio" },
-    { href: "/fundador", label: "Fundador" },
     { href: "/invertir", label: "Invertir" },
     { href: "/contacto", label: "Contacto" },
   ],
 } as const;
 
 export const hero = {
-  eyebrow: "Fondo de inversión de capital privado",
-  lines: ["Sueña. Crea.", "Avanza."],
+  slogan: "Sueña. Crea. Avanza.",
   accent: "Es posible.",
   intro:
     "Somos un fondo de inversión de capital privado en crecimiento, con direccionamiento estratégico basado en las mejores prácticas de gobierno corporativo y gestión.",
 };
+
+export const facts = [
+  { value: "2012", label: "nace el grupo" },
+  { value: "5", label: "compañías en el grupo" },
+  { value: "10 a 100", label: "acciones por inversionista" },
+];
 
 export const pillars = [
   {
@@ -73,45 +77,52 @@ export const slogan = [
   },
 ];
 
+/** The holding is the fifth company of the group. */
+export const parentCompany = {
+  name: "GMVP Group Enterprise",
+  legalName: "GMVP Group Enterprise S.A.S.",
+  role: "Compañía matriz",
+  text: "Fondo de inversión de capital privado que administra el portafolio y conecta a las compañías del grupo.",
+};
+
 export const companies = [
   {
     slug: "credifinanzas",
     sector: "Sector financiero",
-    name: "GMVP Credifinanzas S.A.S.",
-    short: "Credifinanzas",
-    text: "Crédito rotativo y asesoría para iniciar o recuperar la vida crediticia comercial.",
-    href: "https://gmvpcredifinanzas.com",
-    external: true,
-    tone: "#1B4E8F",
+    name: "Credifinanzas",
+    legalName: "GMVP Credifinanzas S.A.S.",
+    text: "Asesoría financiera para iniciar o recuperar la vida crediticia, negociación de cartera en mora y compra de cartera castigada.",
+    website: "https://gmvpcredifinanzas.com",
+    status: null,
   },
   {
     slug: "construcciones",
     sector: "Construcción e inmobiliario",
-    name: "GMVP Construcciones e Inmobiliaria S.A.S.",
-    short: "Construcciones",
+    name: "Construcciones",
+    legalName: "GMVP Construcciones e Inmobiliaria S.A.S.",
     text: "Compraventa y arrendamiento de bienes inmuebles en todas sus categorías.",
-    href: "/portafolio#construcciones",
-    external: false,
-    tone: "#7A5C2E",
+    website: null,
+    status: null,
   },
   {
-    slug: "muebles",
-    sector: "Sector madera",
-    name: "GMVP Muebles",
-    short: "Muebles",
-    text: "Fabricación de muebles y utensilios para el hogar y la oficina, con los más altos estándares de calidad.",
-    href: "/portafolio#muebles",
-    external: false,
-    tone: "#5B3A29",
+    slug: "coexval",
+    sector: "Comercio exterior",
+    name: "Coexval",
+    legalName: "C.I. Comercializadora Exportaciones del Valle S.A.S.",
+    text: "Comercializadora y exportadora de todo tipo de mercancías legalmente permitidas.",
+    website: null,
+    status: null,
+  },
+  {
+    slug: "gmvp-air",
+    sector: "Transporte aéreo",
+    name: "GMVP Air",
+    legalName: "Aerolínea GMVP Air S.A.S.",
+    text: "Compañía aérea en proyecto: pasajeros, carga y chárter.",
+    website: null,
+    status: "En proyecto",
   },
 ] as const;
-
-export const stats = [
-  { value: 10, suffix: "", label: "acciones como compra mínima" },
-  { value: 100, suffix: "", label: "acciones como tope por inversionista" },
-  { value: 4, suffix: "", label: "meses entre cada pago de dividendos" },
-  { value: 60, suffix: "", label: "meses de horizonte autorizado de inversión" },
-];
 
 export const about = {
   history:
@@ -145,7 +156,7 @@ export const investor = {
   shareholders:
     "Nuestros accionistas son personas naturales y jurídicas que buscan una rentabilidad sostenible de su inversión y no priorizan maximizar beneficios a corto plazo. Invertimos en la capacitación de nuestro personal para crear un ambiente de trabajo agradable y eficiente, y así brindar las mejores alternativas de inversión.",
   seeking:
-    "Buscamos personas naturales o jurídicas que deseen pertenecer a esta iniciativa emprendedora y empresarial, apoyándonos con la compra de acciones preferentes de nuestra compañía. Así harás parte de un grupo empresarial con visión de futuro y propuestas de calidad, que busca resultados satisfactorios para el grupo y para sus accionistas. Las acciones pueden pagarse de contado o por cuotas, según la cantidad adquirida.",
+    "Buscamos personas naturales o jurídicas que deseen pertenecer a esta iniciativa emprendedora y empresarial, con la compra de acciones preferentes de nuestra compañía. Así harás parte de un grupo empresarial con visión de futuro y propuestas de calidad, que busca resultados satisfactorios para el grupo y para sus accionistas. Las acciones pueden pagarse de contado o por cuotas, según la cantidad adquirida.",
   criteria: [
     "Rentabilidad",
     "Operatividad",
@@ -155,11 +166,11 @@ export const investor = {
     "Productos y servicios de alta calidad",
   ],
   journey: [
-    { step: "01", title: "Asesoría", text: "Un asesor te orienta hacia la inversión más acorde para ti." },
-    { step: "02", title: "Compra de acciones", text: "Desde 10 y hasta 100 acciones, de contado o por cuotas mensuales." },
-    { step: "03", title: "Título", text: "Si pagas por cuotas, recibes tu título al cancelar la última cuota del plan." },
-    { step: "04", title: "Dividendos", text: "Cada cuatro meses, tras el primer ciclo operacional, consignados en tu cuenta registrada." },
-    { step: "05", title: "Liquidez", text: "Horizonte autorizado de 60 meses; puedes vender a un tercero, y el grupo podría recomprar a partir del mes 30." },
+    { title: "Asesoría", text: "Un asesor te orienta hacia la inversión más acorde para ti." },
+    { title: "Compra de acciones", text: "Desde 10 y hasta 100 acciones, de contado o por cuotas mensuales." },
+    { title: "Título", text: "Si pagas por cuotas, recibes tu título al cancelar la última cuota del plan." },
+    { title: "Dividendos", text: "Cada cuatro meses, tras el primer ciclo operacional, consignados en tu cuenta registrada." },
+    { title: "Liquidez", text: "Horizonte autorizado de 60 meses; puedes vender a un tercero, y el grupo podría recomprar a partir del mes 30." },
   ],
 };
 
@@ -205,53 +216,6 @@ export const faqs = [
     a: "Los recursos se destinan a capital de trabajo y al fortalecimiento de la compañía y sus filiales.",
   },
 ];
-
-export const founder = {
-  name: "Gerberth Martín Vega Prada",
-  role: "Fundador y accionista",
-  intro:
-    "Nacido en Armenia, Quindío, desde muy joven se caracterizó por su inquietud por los negocios: vendía dulces en la escuela primaria y, en los años ochenta, traía mercancía desde Bogotá para pagar su colegio y sus gastos.",
-  team:
-    "Hoy lidera GMVP Group Enterprise S.A.S. junto a un equipo de asesores económicos, administrativos y jurídicos, con un profundo conocimiento de las empresas del grupo.",
-  timeline: [
-    {
-      year: "80s",
-      title: "El primer negocio",
-      text: "Comercializa mercancía traída de Bogotá para pagar sus estudios. Nace el emprendedor.",
-    },
-    {
-      year: "1987",
-      title: "Bogotá y las finanzas",
-      text: "Viaja en busca de oportunidades. Estudia y trabaja en bancos, donde nace su amor por las finanzas.",
-    },
-    {
-      year: "1995",
-      title: "Avianca",
-      text: "Tras graduarse como auxiliar de servicios a bordo en 1994, ingresa a Avianca y luego estudia aviación comercial.",
-    },
-    {
-      year: "2003",
-      title: "Edison, New Jersey",
-      text: "Se radica en Estados Unidos durante tres años, donde conoce nuevos procesos y modelos de negocio.",
-    },
-    {
-      year: "Regreso",
-      title: "Armenia, su ciudad natal",
-      text: "Crea minimercados, cooperativas de aporte y crédito, empresas de telecomunicaciones y fábricas de muebles.",
-    },
-    {
-      year: "2012",
-      title: "Nace GMVP Group",
-      text: "Inicia operaciones GMVP Group Enterprise S.A.S. en Medellín: un grupo de empresas con una misma visión.",
-    },
-    {
-      year: "2016",
-      title: "Fondo de inversión",
-      text: "Traslada la operación a Bogotá y crea el fondo de inversiones, incursionando con éxito en el sector financiero.",
-    },
-  ],
-  quote: "Lo más importante son las personas, el proceso y el producto.",
-};
 
 export const disclaimer =
   "La información de este sitio es de carácter informativo y no constituye una oferta pública de valores ni asesoría financiera personalizada. Toda inversión implica riesgos; consulte con un asesor antes de invertir.";
