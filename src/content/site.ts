@@ -110,7 +110,7 @@ export const companies = [
     slug: "coexval",
     sector: "Comercio exterior",
     name: "Exportaciones",
-    brandName: "GMVP Exportaciones",
+    brandName: "GMVP C.I. Exportaciones",
     legalName: "GMVP C.I. Comercializadora Exportaciones del Valle S.A.S.",
     text: "Comercializadora y exportadora de todo tipo de mercancías legalmente permitidas.",
     website: null,
