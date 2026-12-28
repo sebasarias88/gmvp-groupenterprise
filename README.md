@@ -8,7 +8,7 @@ Concepto visual: **En ascenso**. Blanco con rojo de marca; las compañías del g
 
 - Portada con el eslogan en una sola línea, barras que crecen y el avión que despega dentro de su tarjeta
 - **Tasas de cambio** frente al peso, actualizadas cada hora en el servidor (`src/lib/rates.ts`); si la fuente falla, la franja no se muestra
-- Compañía matriz y cuatro compañías (GMVP Air marcada como "En proyecto")
+- Compañía matriz y cuatro compañías
 - Lema “Sueña · Crea · Avanza · Es posible” en escalera
 - **Simulador del inversionista** (10 a 100 acciones, contado o cuotas); acepta `/invertir?acciones=40`
 - FAQ con buscador sin tildes + JSON-LD FAQPage
@@ -77,5 +77,4 @@ Si no están configuradas, el formulario abre WhatsApp con el mensaje prellenado
 - [ ] “Grupo Empresarial Kapital One S.A.S.” aparecía en las FAQ originales: se generalizó a “el grupo”; confirmar
 - [ ] Valor por acción y planes de cuotas reales → `src/content/invest.ts` (`sharePrice`, `installmentOptions`)
 - [ ] Fotos reales de Construcciones, Coexval y GMVP Air; hoy se usan imágenes 3D
-- [ ] Cuando GMVP Air tenga permiso de operación: quitar `status` y ajustar el texto en `src/content/site.ts`
 - [ ] Revisión legal del texto de privacidad y del disclaimer
