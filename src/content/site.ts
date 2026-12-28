@@ -94,7 +94,6 @@ export const companies = [
     legalName: "GMVP Credifinanzas S.A.S.",
     text: "Asesoría financiera para iniciar o recuperar la vida crediticia, negociación de cartera en mora y compra de cartera castigada.",
     website: "https://gmvpcredifinanzas.com",
-    status: null,
   },
   {
     slug: "construcciones",
@@ -104,7 +103,6 @@ export const companies = [
     legalName: "GMVP Construcciones e Inmobiliaria S.A.S.",
     text: "Compraventa y arrendamiento de bienes inmuebles en todas sus categorías.",
     website: null,
-    status: null,
   },
   {
     slug: "coexval",
@@ -114,17 +112,15 @@ export const companies = [
     legalName: "GMVP C.I. Comercializadora Exportaciones del Valle S.A.S.",
     text: "Comercializadora y exportadora de todo tipo de mercancías legalmente permitidas.",
     website: null,
-    status: null,
   },
   {
     slug: "gmvp-air",
     sector: "Transporte aéreo",
     name: "Aerolíneas",
-    brandName: "GMVP Aerolíneas",
+    brandName: "GMVP Air",
     legalName: "GMVP Air S.A.S.",
-    text: "Compañía aérea en proyecto: pasajeros, carga y chárter.",
+    text: "Compañía aérea de pasajeros, carga y chárter.",
     website: null,
-    status: "En proyecto",
   },
 ] as const;
 
