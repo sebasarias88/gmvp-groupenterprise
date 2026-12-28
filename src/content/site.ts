@@ -117,7 +117,7 @@ export const companies = [
     slug: "gmvp-air",
     sector: "Transporte aéreo",
     name: "Aerolíneas",
-    brandName: "GMVP Aerolíneas",
+    brandName: "GMVP Air",
     legalName: "GMVP Air S.A.S.",
     text: "Compañía aérea de pasajeros, carga y chárter.",
     website: null,
