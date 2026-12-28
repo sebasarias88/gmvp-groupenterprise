@@ -95,6 +95,9 @@ p {
   .title-md {
     @apply text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] md:text-[2.1rem];
   }
+  .title-company {
+    @apply text-2xl font-extrabold leading-[1.15] tracking-[-0.03em] md:text-[1.75rem];
+  }
   .bg-brand {
     background: linear-gradient(120deg, var(--color-red-bright), var(--color-red) 45%, var(--color-red-deep));
   }
@@ -137,10 +140,7 @@ p {
     animation-delay: calc(120ms + var(--i, 0) * 130ms);
   }
   .fly {
-    animation: fly 1.9s cubic-bezier(0.22, 0.8, 0.26, 1) 0.25s backwards;
-  }
-  .hover-air {
-    animation: hover-air 7s ease-in-out 2.2s infinite alternate;
+    animation: fly 1.6s cubic-bezier(0.22, 0.8, 0.26, 1) 0.75s backwards;
   }
   /* The aircraft keeps climbing while the page scrolls, without JavaScript. */
   @supports (animation-timeline: scroll()) {
@@ -184,17 +184,12 @@ p {
 @keyframes fly {
   from {
     opacity: 0;
-    transform: translate(-46%, 62%);
-  }
-}
-@keyframes hover-air {
-  to {
-    transform: translateY(-9px);
+    transform: translate(-70%, 130%);
   }
 }
 @keyframes climb {
   to {
-    transform: translate(58%, -30%);
+    transform: translate(5%, -16%);
   }
 }
 @keyframes ticker {

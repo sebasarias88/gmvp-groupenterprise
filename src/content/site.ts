@@ -89,7 +89,7 @@ export const companies = [
   {
     slug: "credifinanzas",
     sector: "Sector financiero",
-    name: "Credifinanzas",
+    name: "Finanzas",
     legalName: "GMVP Credifinanzas S.A.S.",
     text: "Asesoría financiera para iniciar o recuperar la vida crediticia, negociación de cartera en mora y compra de cartera castigada.",
     website: "https://gmvpcredifinanzas.com",
@@ -107,8 +107,8 @@ export const companies = [
   {
     slug: "coexval",
     sector: "Comercio exterior",
-    name: "Coexval",
-    legalName: "C.I. Comercializadora Exportaciones del Valle S.A.S.",
+    name: "Exportaciones",
+    legalName: "GMVP C.I. Comercializadora Exportaciones del Valle S.A.S.",
     text: "Comercializadora y exportadora de todo tipo de mercancías legalmente permitidas.",
     website: null,
     status: null,
@@ -116,8 +116,8 @@ export const companies = [
   {
     slug: "gmvp-air",
     sector: "Transporte aéreo",
-    name: "GMVP Air",
-    legalName: "Aerolínea GMVP Air S.A.S.",
+    name: "Aerolíneas",
+    legalName: "GMVP Air S.A.S.",
     text: "Compañía aérea en proyecto: pasajeros, carga y chárter.",
     website: null,
     status: "En proyecto",

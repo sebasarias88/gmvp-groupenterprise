@@ -2,11 +2,11 @@
 
 Sitio web de **gmvpgroupenterprise.com**, reconstruido desde cero con el contenido del sitio original.
 
-Concepto visual: **En ascenso**. Blanco con rojo de marca; las compañías del grupo forman una gráfica que sube y el avión la sigue. El dorado es solo acento. Tipografía: Onest para textos y títulos, Fraunces para el eslogan y los títulos de página.
+Concepto visual: **En ascenso**. Blanco con rojo de marca; las compañías del grupo forman una gráfica que sube. El dorado es solo acento. Tipografía: Onest para textos y títulos, Fraunces para el eslogan y los títulos de página.
 
 ## Lo que incluye
 
-- Portada con el eslogan en una sola línea, barras que crecen y avión que asciende con el scroll
+- Portada con el eslogan en una sola línea, barras que crecen y el avión que despega dentro de su tarjeta
 - **Tasas de cambio** frente al peso, actualizadas cada hora en el servidor (`src/lib/rates.ts`); si la fuente falla, la franja no se muestra
 - Compañía matriz y cuatro compañías (GMVP Air marcada como "En proyecto")
 - Lema “Sueña · Crea · Avanza · Es posible” en escalera
