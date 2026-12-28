@@ -44,7 +44,7 @@ export function Hero() {
                     style={{ objectPosition: bar.position }}
                   />
                   {c.slug === "gmvp-air" && (
-                    <span className="climb absolute inset-x-[5%] top-[13%]">
+                    <span className="climb absolute inset-x-[4%] top-[21%]">
                       <Image src={plane} alt="" sizes="(min-width:640px) 260px, 24vw" loading="eager" className="fly h-auto w-full" />
                     </span>
                   )}
