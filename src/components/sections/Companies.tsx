@@ -25,8 +25,7 @@ export function Companies() {
             className={cn("group block", i % 3 === 0 ? "md:col-span-7" : "md:col-span-5")}
           >
             <CompanyPhoto company={c} sizes="(min-width:1376px) 760px, (min-width:768px) 58vw, 92vw" className="h-[250px] sm:h-[340px] lg:h-[430px]" />
-            <h3 className="title-md mt-5 group-hover:text-red">{c.name}</h3>
-            <p className="mt-1 font-semibold leading-snug text-red">{c.legalName}</p>
+            <h3 className="title-company mt-5 group-hover:text-red">{c.legalName}</h3>
             <p className="mt-2.5 max-w-lg leading-relaxed text-muted">{c.text}</p>
           </Link>
         ))}

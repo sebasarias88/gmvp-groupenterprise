@@ -43,7 +43,7 @@ export function Footer() {
             <ul className="text-muted">
               {companies.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/portafolio#${c.slug}`} className={link}>{c.name}</Link>
+                  <Link href={`/portafolio#${c.slug}`} className={link}>{c.brandName}</Link>
                 </li>
               ))}
             </ul>

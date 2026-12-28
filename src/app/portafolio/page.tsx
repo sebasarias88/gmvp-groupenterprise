@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Portafolio de compañías",
-  description: "GMVP Credifinanzas, GMVP Construcciones e Inmobiliaria, Coexval y GMVP Air: las compañías del grupo.",
+  description: "GMVP Credifinanzas, GMVP Construcciones e Inmobiliaria, GMVP C.I. Comercializadora Exportaciones del Valle y GMVP Air: las compañías del grupo.",
   alternates: { canonical: "/portafolio" },
 };
 
@@ -31,8 +31,7 @@ export default function PortfolioPage() {
               <CompanyPhoto company={c} sizes="(min-width:1376px) 750px, (min-width:1024px) 57vw, 92vw" className={cn("h-[250px] sm:h-[380px] lg:col-span-7 lg:h-[470px]", i % 2 === 1 && "lg:order-2")} />
               <div className="lg:col-span-5">
                 <p className="text-lg text-muted">{c.sector}</p>
-                <h3 className="title-lg mt-1 lg:text-5xl xl:text-[3.7rem]">{c.name}</h3>
-                <p className="mt-2 text-lg font-semibold leading-snug text-red">{c.legalName}</p>
+                <h3 className="title-md mt-2 xl:text-[2.5rem]">{c.legalName}</h3>
                 <p className="mt-4 text-lg leading-relaxed text-muted">{c.text}</p>
                 {c.website && (
                   <a href={c.website} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6">

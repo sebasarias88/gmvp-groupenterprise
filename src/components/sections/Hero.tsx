@@ -27,34 +27,32 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-8 pt-14 sm:pt-24 lg:mt-0 lg:pt-28">
-          <div className="flex h-[300px] items-end gap-2 sm:h-[430px] sm:gap-4 lg:h-[450px]">
-            {companies.map((c, i) => {
-              const bar = bars[c.slug];
-              return (
-                <Link key={c.slug} href={`/portafolio#${c.slug}`} aria-label={c.name} className="group flex h-full flex-1 flex-col justify-end">
-                  <span className="bar relative block overflow-hidden rounded-t-[10px] sm:rounded-t-[14px]" style={{ height: bar.height, ...order(i) }}>
-                    <Image
-                      src={bar.image}
-                      alt=""
-                      fill
-                      loading="eager"
-                      sizes="(min-width:1024px) 420px, 45vw"
-                      quality={60}
-                      className="object-cover transition-transform duration-700 ease-expo group-hover:scale-105"
-                      style={{ objectPosition: bar.position }}
-                    />
-                  </span>
-                  <span className="hidden py-3 font-bold tracking-[-0.02em] group-hover:text-red sm:block">{c.name}</span>
-                </Link>
-              );
-            })}
-          </div>
-          <div className="climb pointer-events-none absolute right-0 top-0 w-[84%] max-w-[360px] sm:-right-4 sm:max-w-[600px] lg:-right-8 lg:top-10">
-            <div className="fly">
-              <Image src={plane} alt="" sizes="(min-width:640px) 600px, 84vw" loading="eager" className="hover-air h-auto w-full drop-shadow-[0_22px_18px_rgba(43,12,16,0.16)]" />
-            </div>
-          </div>
+        <div className="mt-10 flex h-[320px] items-end gap-2 sm:h-[460px] sm:gap-4 lg:mt-14 lg:h-[500px]">
+          {companies.map((c, i) => {
+            const bar = bars[c.slug];
+            return (
+              <Link key={c.slug} href={`/portafolio#${c.slug}`} aria-label={c.name} className="group flex h-full flex-1 flex-col justify-end">
+                <span className="bar relative block overflow-hidden rounded-t-[10px] sm:rounded-t-[14px]" style={{ height: bar.height, ...order(i) }}>
+                  <Image
+                    src={bar.image}
+                    alt=""
+                    fill
+                    loading="eager"
+                    sizes="(min-width:1024px) 420px, 45vw"
+                    quality={60}
+                    className="object-cover transition-transform duration-700 ease-expo group-hover:scale-105"
+                    style={{ objectPosition: bar.position }}
+                  />
+                  {c.slug === "gmvp-air" && (
+                    <span className="climb absolute inset-x-[4%] top-[21%]">
+                      <Image src={plane} alt="" sizes="(min-width:640px) 260px, 24vw" loading="eager" className="fly h-auto w-full" />
+                    </span>
+                  )}
+                </span>
+                <span className="hidden py-3 font-bold tracking-[-0.02em] group-hover:text-red sm:block">{c.name}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
